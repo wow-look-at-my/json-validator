@@ -1,6 +1,6 @@
 # json-validator
 
-JSON Schema validator CLI tool in Go.
+Tool of the Schema validator CLI (JSON) in Go.
 
 ## Build & Test
 
@@ -16,8 +16,8 @@ The built binary is output to `build/json-validator`.
 
 - `main.go` -- entry point
 - `cmd/root.go` -- cobra root command (CLI flags, arg handling, output formatting)
-- `validator/validator.go` -- schema loading, compilation, validation logic. `Options`, `Result` (+ `AsError`/`Detail`), `NewCompiler`, `CompileSchema`, `Validate`, `ValidateFile`.
-- `validator/embed.go` -- the EMBEDDING surface: `Validator` (compile once, validate many, concurrency-safe), `New`, `NewFromBytes`, `CompileBytes`, `ValidateBytes`.
+- `validator/validator.go` -- schema loading, compilation, validation logic.
+- `validator/embed.go` -- the EMBEDDING surface.
 
 **This package is consumed ways and both are first-class**: the CLI/action here, and as a library inside other Go programs (webhook-runner validates every hook.json/manager.json against the published schema at LOAD through it, so the runtime gate and CI are one implementation). That makes its API a real contract -- a signature change breaks a consumer in another repo -- and it imposes rules the CLI alone will not:
 
@@ -39,6 +39,6 @@ The built binary is output to `build/json-validator`.
 
 ## Dependencies
 
-- `github.com/santhosh-tekuri/jsonschema/v6` -- JSON Schema validation engine
+- `github.com/santhosh-tekuri/jsonschema/v6` -- Schema validation engine (JSON)
 - `github.com/tidwall/jsonc` -- turns JSONC into JSON for the parser, in memory
 - `github.com/spf13/cobra` -- CLI framework

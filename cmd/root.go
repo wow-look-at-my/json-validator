@@ -1,3 +1,5 @@
+// root.go holds errValidationFailed.
+
 package cmd
 
 import (

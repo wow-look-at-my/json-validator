@@ -1,5 +1,7 @@
 package validator
 
+import _ "embed"
+
 import (
 	"os"
 	"path/filepath"
@@ -10,20 +12,10 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// The embedding contract. Each case is something a host program needs and the
-// CLI-shaped API could not give it without reaching around this package.
+// The embedding contract.
 
-const memSchema = `{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "additionalProperties": false,
-  "required": ["name"],
-  "properties": {
-    "name": {"type": "string", "minLength": 1},
-    "count": {"type": "integer", "minimum": 0},
-    "home": {"type": "string", "format": "uri"}
-  }
-}`
+//go:embed testdata/mem-schema.json
+var memSchema string
 
 // The zero value must work: defaults belong to the library, not to the CLI's
 // flag definitions. An embedder writing Options{} used to get

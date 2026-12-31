@@ -1,3 +1,5 @@
+// embed.go holds Validator.
+
 package validator
 
 import (
