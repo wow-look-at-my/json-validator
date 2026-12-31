@@ -1,3 +1,5 @@
+// output.go holds writeJSON.
+
 package cmd
 
 import (

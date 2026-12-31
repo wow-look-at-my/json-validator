@@ -99,11 +99,9 @@ runs:
       id: build
       if: steps.download.outputs.downloaded != 'true'
       uses: wow-look-at-my/actions@typescript#latest
-      env:
-        ACTION_DIR: ${{ github.action_path }}
       with:
         script: |
-          const actionDir = process.env.ACTION_DIR ?? '';
+          const actionDir = String(${{ toJSON(format('{0}', github.action_path)) }});
           const binName = process.platform === 'win32' ? 'json-validator.exe' : 'json-validator';
           const binDir = path.join(runner.tool_cache, 'json-validator', 'bin');
           await io.mkdirP(binDir);
@@ -114,28 +112,23 @@ runs:
 
     - name: Run json-validator
       uses: wow-look-at-my/actions@typescript#latest
-      env:
-        JV_FILES: ${{ inputs.files }}
-        JV_SCHEMA: ${{ inputs.schema }}
-        JV_ARGS: ${{ inputs.args }}
-        JV_DOWNLOADED: ${{ steps.download.outputs.downloaded }}
-        JV_BIN_DOWNLOAD: ${{ steps.download.outputs.binpath }}
-        JV_BIN_FALLBACK: ${{ steps.build.outputs.binpath }}
       with:
+        inputs: ${{ toJSON(inputs) }}
+        steps: ${{ toJSON(steps) }}
         script: |
           // Resolve the binary from whichever path produced it.
-          const downloaded = (process.env.JV_DOWNLOADED ?? '') === 'true';
+          const downloaded = (String(steps.download.outputs.downloaded ?? "")) === 'true';
           const bin = downloaded
-            ? (process.env.JV_BIN_DOWNLOAD ?? '')
-            : (process.env.JV_BIN_FALLBACK ?? '');
+            ? (String(steps.download.outputs.binpath ?? ""))
+            : (String(steps.build.outputs.binpath ?? ""));
           if (!bin) {
             core.setFailed('No json-validator binary available (download and build both failed)');
             return;
           }
 
-          const filesInput = (process.env.JV_FILES ?? '').trim();
-          const schema = (process.env.JV_SCHEMA ?? '').trim();
-          const extraArgs = (process.env.JV_ARGS ?? '').trim();
+          const filesInput = (String(inputs.files)).trim();
+          const schema = (String(inputs.schema)).trim();
+          const extraArgs = (String(inputs.args)).trim();
 
           // Argv layout mirrors the original: [--schema S]? [args...] [files...].
           const cmd: string[] = [];

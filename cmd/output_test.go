@@ -1,5 +1,7 @@
 package cmd
 
+import _ "embed"
+
 import (
 	"bytes"
 	"encoding/json"
@@ -19,18 +21,18 @@ func TestAddTrailingCommas(t *testing.T) {
 		in   string
 		want string
 	}{
-		{"multi-line object", "{\n  \"a\": 1\n}\n", "{\n  \"a\": 1,\n}\n"},
-		{"multi-line array", "[\n  1,\n  2\n]\n", "[\n  1,\n  2,\n]\n"},
+		{"multi-line object", testAddTrailingCommasJson, "{\n  \"a\": 1,\n}\n"},
+		{"multi-line array", testAddTrailingCommasJson2, "[\n  1,\n  2,\n]\n"},
 		{
 			"nested",
-			"[\n  {\n    \"a\": [\n      true\n    ]\n  }\n]\n",
+			testAddTrailingCommasJson3,
 			"[\n  {\n    \"a\": [\n      true,\n    ],\n  },\n]\n",
 		},
 		{"empty object", "{}\n", "{}\n"},
-		{"empty array in object", "{\n  \"a\": []\n}\n", "{\n  \"a\": [],\n}\n"},
+		{"empty array in object", testAddTrailingCommasJson4, "{\n  \"a\": [],\n}\n"},
 		{"one-line containers", `{"a": [1, 2]}`, `{"a": [1, 2]}`},
 		{"comma already present", "[\n  1,\n]\n", "[\n  1,\n]\n"},
-		{"brackets in strings", "[\n  \"}\\\"]\"\n]\n", "[\n  \"}\\\"]\",\n]\n"},
+		{"brackets in strings", testAddTrailingCommasJson5, "[\n  \"}\\\"]\",\n]\n"},
 		{"empty input", "", ""},
 	}
 	for _, tt := range tests {
@@ -134,3 +136,18 @@ func TestCLIKeepsTrailingCommasInInputs(t *testing.T) {
 		assert.Equal(t, schema, gotSchema, "mode %v", mode)
 	}
 }
+
+//go:embed testdata/test-add-trailing-commas.json
+var testAddTrailingCommasJson string
+
+//go:embed testdata/test-add-trailing-commas-2.json
+var testAddTrailingCommasJson2 string
+
+//go:embed testdata/test-add-trailing-commas-3.json
+var testAddTrailingCommasJson3 string
+
+//go:embed testdata/test-add-trailing-commas-4.json
+var testAddTrailingCommasJson4 string
+
+//go:embed testdata/test-add-trailing-commas-5.json
+var testAddTrailingCommasJson5 string

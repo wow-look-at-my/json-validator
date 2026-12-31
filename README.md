@@ -70,7 +70,7 @@ Validation never writes an input file, so a trailing comma in a document or a sc
 
 ## Format Assertions
 
-Unlike the JSON Schema 2020-12 spec default, format assertions are **enabled by default**. The `format` keyword (`email`, `date-time`, `uri`, etc.) will reject invalid values.
+By default, unlike the JSON Schema 2020-12 spec default, format assertions are **enabled**. The `format` keyword will reject invalid values.
 
 To disable format assertions:
 
@@ -105,7 +105,7 @@ Schemas can be local file paths or HTTP/HTTPS URLs. Well-known meta-schema URIs 
 
 ## Use as a Go library
 
-The CLI is one consumer of `validator`. Embedding it in another Go program is the other, equally supported one. webhook-runner validates every hook.json. Against its published schema at load through this package. A manifest is checked by the same implementation in CI and at runtime.
+The CLI is one consumer of `validator`. Embedding it in another Go program is the other, equally supported one. webhook-runner validates every hook.json. Against its published schema at load through this package. The same implementation in CI and at runtime checks a manifest.
 
 A schema compiled into your binary, validated repeatedly (the usual server shape):
 
